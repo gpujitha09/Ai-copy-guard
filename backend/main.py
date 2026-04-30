@@ -59,6 +59,5 @@ async def clear_history():
     scan_history.clear()
     return {"message": "History cleared successfully"}
 
-@app.get("/")
-async def root():
-    return {"message": "CopyGuard AI API is running", "docs": "/docs"}
+frontend_path = os.path.join(os.path.dirname(__file__), "../frontend")
+app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
